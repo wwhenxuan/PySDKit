@@ -14,6 +14,8 @@ Empirical Mode Decomposition family (univariate and multivariate).
    pysdkit.EEMD
    pysdkit.CEEMDAN
    pysdkit.REMD
+   pysdkit.ProxEMD
+   pysdkit.prox_emd
    pysdkit.MEMD
    pysdkit.APITMEMD
    pysdkit.NSTEMD
@@ -39,6 +41,12 @@ Empirical Mode Decomposition family (univariate and multivariate).
 .. autoclass:: pysdkit.REMD
    :members:
    :show-inheritance:
+
+.. autoclass:: pysdkit.ProxEMD
+   :members:
+   :show-inheritance:
+
+.. autofunction:: pysdkit.prox_emd
 
 .. autoclass:: pysdkit.MEMD
    :members:
