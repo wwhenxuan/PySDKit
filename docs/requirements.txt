@@ -3,6 +3,7 @@ sphinx-copybutton
 sphinx_design>=0.5
 pydata-sphinx-theme>=0.16
 sphinx_gitstamp
+GitPython
 sphinx-gallery>=0.18
 ipython
 nbformat
