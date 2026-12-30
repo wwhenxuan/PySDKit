@@ -16,6 +16,9 @@ from ._emd import CEEMDAN
 # Robust Empirical Mode Decomposition
 from ._emd import REMD
 
+# Proximal Empirical Mode Decomposition
+from ._emd import ProxEMD, prox_emd
+
 # Multivariate Empirical Mode Decomposition
 from ._emd import MEMD
 
@@ -200,6 +203,7 @@ Empirical Mode Decomposition                    |    EMD
 Ensemble Empirical Mode Decomposition           |    EEMD     
 Complete Ensemble EMD with Adaptive Noise       |    CEEMDAN
 Robust Empirical Mode Decomposition             |    REMD
+Proximal Empirical Mode Decomposition           |    ProxEMD
 Multivariate Empirical Mode Decomposition       |    MEMD
 Adaptive-Projection Intrinsically Transformed MEMD | APITMEMD
 Nonuniformly Sampled Trivariate EMD             |    NSTEMD
@@ -262,6 +266,8 @@ __all__ = [
     "EEMD",
     "CEEMDAN",
     "REMD",
+    "ProxEMD",
+    "prox_emd",
     "MEMD",
     "APITMEMD",
     "NSTEMD",

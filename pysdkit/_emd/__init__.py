@@ -32,3 +32,5 @@ from .hht import HHT
 from .semd import SEMD, concatenate_signals, deconcatenate_imfs, transition_bridge
 
 from .esmd import ESMD, esmd
+
+from .prox_emd import ProxEMD, prox_emd
