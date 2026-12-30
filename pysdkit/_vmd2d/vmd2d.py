@@ -40,12 +40,12 @@ class VMD2D(object):
         :param tol: the tolerance parameter for data fidelity constraint
         :param random_seed: random seed for randomly initialization
         """
-        self.K = K  # 分解子信号的数目
-        # 调控分解效果的参数
+        self.K = K  # number of modes
+        # bandwidth / dual-ascent / DC / omega-init settings
         self.alpha, self.tau, self.DC, self.init = alpha, tau, DC, init
-        # 算法停止迭代的准则
+        # stopping criteria
         self.max_iter, self.tol = max_iter, tol
-        # 创建一个随机数生成器用于初始化
+        # RNG used by random omega initialisation
         self.rng = np.random.RandomState(random_seed)
 
     def __call__(
@@ -120,13 +120,14 @@ class VMD2D(object):
         # Construct img and image_hat
         img_hat = fftshift(fft2d(img))
 
-        # Storage matrices for (Fourier) modes. All iterations are not recorded.
-        u_hat = np.zeros(shape=(Hy, Hx, K))  # 用于记录每个模态的分解结果
+        # Fourier-domain modes are complex; float zeros would drop the imaginary part
+        # and produce centrosymmetric ghosts in the recovered spatial modes.
+        u_hat = np.zeros(shape=(Hy, Hx, K), dtype=complex)
         u_hat_old = u_hat.copy()
-        sum_uk = 0
+        sum_uk = np.zeros(shape=(Hy, Hx), dtype=complex)
 
-        # Storage matrices for (Fourier) Lagrange Multiplier
-        mu_hat = np.zeros(shape=(Hy, Hx))
+        # Fourier-domain Lagrange multiplier (also complex)
+        mu_hat = np.zeros(shape=(Hy, Hx), dtype=complex)
 
         # N iterations at most, 2 spatial coordinates, K clusters
         omega = self.init_omega(K)

@@ -146,6 +146,36 @@ class VMD2DTest(unittest.TestCase):
         self.assertEqual(
             first=len(omega.shape), second=3, msg="Expecting three dimensions of omega"
         )
+        self.assertTrue(
+            np.iscomplexobj(u_hat),
+            msg="u_hat must keep the imaginary part of the Fourier modes",
+        )
+
+    def test_reconstruction_and_no_centrosymmetric_ghosts(self) -> None:
+        """Complex spectra must reconstruct the image without 180-degree ghosts."""
+        vmd2d = VMD2D(
+            K=5, alpha=5000, tau=0.25, DC=True, init="random", tol=1e-6, max_iter=400
+        )
+        modes = vmd2d.fit_transform(self.grayscale)
+        recon = modes.sum(axis=2)
+        rec_err = np.linalg.norm(self.grayscale - recon) / (
+            np.linalg.norm(self.grayscale) + 1e-16
+        )
+        self.assertLess(
+            rec_err,
+            0.05,
+            msg="VMD2D reconstruction error is too large; Fourier arrays may be real-valued",
+        )
+
+        # A centrosymmetric ghost would correlate a mode with its 180-degree rotation.
+        dc_mode = modes[:, :, 0]
+        flipped = np.rot90(dc_mode, 2)
+        corr = np.corrcoef(dc_mode.ravel(), flipped.ravel())[0, 1]
+        self.assertLess(
+            corr,
+            0.85,
+            msg="DC / structure mode still shows a centrosymmetric copy",
+        )
 
 
 if __name__ == "__main__":
