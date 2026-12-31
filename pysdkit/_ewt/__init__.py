@@ -14,3 +14,7 @@ from .ewt2d import EWT2D
 from .efd import efd
 
 from .efd import EFD
+
+from .ewwt import ewwt
+
+from .ewwt import EWWT
