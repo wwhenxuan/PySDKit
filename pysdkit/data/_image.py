@@ -9,6 +9,8 @@ import requests
 
 from typing import Optional, Union, Tuple
 
+from ._assets import data_file
+
 
 def test_grayscale() -> Union[np.ndarray, None]:
     """
@@ -44,6 +46,33 @@ def test_grayscale() -> Union[np.ndarray, None]:
         print("something went wrong in downloading data!")
 
     return None
+
+
+def load_ewwt_toy() -> np.ndarray:
+    """
+    Gilles toy image used by the Empirical Watershed Wavelet paper.
+
+    The array is the classic 256×256 texture from Gilles' EWT toolbox,
+    scaled to ``[0, 1]`` so that the EWWT coefficient energies match
+    Hurat, Alvarado and Gilles, *J. Imaging* 2020, Figure 7.
+    """
+    return np.load(data_file("ewwt_toy.npy")).astype(np.float64)
+
+
+def load_outex_mosaic(index: int = 3) -> np.ndarray:
+    """
+    Load one Outex_US_00000 texture mosaic (512×512, uint8).
+
+    Packaged indices are ``1``, ``3`` and ``29``, the three mosaics used
+    in the EWWT gallery example.
+    """
+    name = "outex_mosaic_{:03d}.npy".format(int(index))
+    return np.load(data_file(name))
+
+
+def load_outex_ground_truth() -> np.ndarray:
+    """Outex_US_00000 ground-truth template shared by every mosaic."""
+    return np.load(data_file("outex_gt.npy"))
 
 
 def get_meshgrid_2D(

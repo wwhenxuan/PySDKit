@@ -26,6 +26,9 @@ __all__ = [
     "test_multivariate_signal",
     "get_meshgrid_2D",
     "test_grayscale",
+    "load_ewwt_toy",
+    "load_outex_mosaic",
+    "load_outex_ground_truth",
     "test_univariate_image",
     "test_multivariate_image",
     "test_univariate_cube",
@@ -111,6 +114,7 @@ from ._image import get_meshgrid_2D
 
 # Test case for loading a 2D grayscale image
 from ._image import test_grayscale
+from ._image import load_ewwt_toy, load_outex_mosaic, load_outex_ground_truth
 
 # Test case for univariate 2D image
 from ._image import test_univariate_image
