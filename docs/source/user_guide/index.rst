@@ -88,7 +88,7 @@ Which family to pick:
      - :class:`~pysdkit.VMD`, :class:`~pysdkit.ACMD`, :class:`~pysdkit.VNCMD`
    * - Images
      - ``(H, W)`` or ``(C, H, W)``
-     - :class:`~pysdkit.EMD2D`, :class:`~pysdkit.BMEMD`, :class:`~pysdkit.VMD2D`
+     - :class:`~pysdkit.EMD2D`, :class:`~pysdkit.BMEMD`, :class:`~pysdkit.VMD2D`, :class:`~pysdkit.EWWT`
    * - Time-iterative
      - Sequential peeling in time
      - :class:`~pysdkit.ALIF`, :class:`~pysdkit.FMD`, :class:`~pysdkit.SSA`

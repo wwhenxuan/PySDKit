@@ -1,8 +1,8 @@
 ﻿pysdkit._ewt
 ============
 
-Empirical Wavelet Transform (1-D and 2-D) and Empirical Fourier
-Decomposition.
+Empirical Wavelet Transform (1-D and 2-D), Empirical Fourier
+Decomposition, and the Empirical Watershed Wavelet Transform.
 
 .. automodule:: pysdkit._ewt
    :no-members:
@@ -17,6 +17,8 @@ Decomposition.
    pysdkit.efd
    pysdkit.EWT2D
    pysdkit.ewt2d
+   pysdkit.EWWT
+   pysdkit.ewwt
 
 .. autoclass:: pysdkit.EWT
    :members:
@@ -35,3 +37,9 @@ Decomposition.
    :show-inheritance:
 
 .. autofunction:: pysdkit.ewt2d
+
+.. autoclass:: pysdkit.EWWT
+   :members:
+   :show-inheritance:
+
+.. autofunction:: pysdkit.ewwt

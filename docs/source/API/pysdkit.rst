@@ -21,6 +21,7 @@ Import algorithms from the package root:
    EEMD
    CEEMDAN
    REMD
+   ProxEMD
    MEMD
    APITMEMD
    NSTEMD
@@ -37,6 +38,7 @@ Import algorithms from the package root:
    EWT
    EFD
    EWT2D
+   EWWT
    VMD
    MVMD
    VME
