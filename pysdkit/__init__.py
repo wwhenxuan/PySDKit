@@ -151,6 +151,9 @@ from ._ewt import efd, EFD
 # Empirical Wavelet Transform for 2D Images
 from ._ewt import ewt2d, EWT2D
 
+# Empirical Watershed Wavelet Transform
+from ._ewt import ewwt, EWWT
+
 # Jump Plus AM-FM Mode Decomposition
 from ._jmd import JMD
 
@@ -248,6 +251,7 @@ Impulsive Mode Decomposition                    |    IMD
 Empirical Wavelet Transform                     |    EWT
 Empirical Fourier Decomposition                 |    EFD
 Empirical Wavelet Transform for 2D Image        |    EWT2D
+Empirical Watershed Wavelet Transform           |    EWWT
 Jump Plus AM-FM Mode Decomposition              |    JMD
 Multivariate Jump Plus AM-FM Mode Decomposition |    MJMD
 Successive Jump and Mode Decomposition          |    SJMD / SMJMD
@@ -335,6 +339,8 @@ __all__ = [
     "EFD",
     "ewt2d",
     "EWT2D",
+    "ewwt",
+    "EWWT",
     "JMD",
     "MJMD",
     "SJMD",
