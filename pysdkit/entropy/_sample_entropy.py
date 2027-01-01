@@ -62,8 +62,9 @@ def sample_entropy(
 
     matches = matches.T
 
-    # Compute distances for m-dimensional and m+1-dimensional vectors
-    d_m = pdist(matches[:, :m], metric=dist_type)
+    # Compute distances for m-dimensional vectors
+    # Note: only complete vectors are used, since pdist ignores NaN values
+    d_m = pdist(matches[: N - m + 1, :m], metric=dist_type)
 
     # If no matches exist for m-dimensional vectors, SampEn is undefined (set to Inf)
     if len(d_m) == 0:
@@ -72,12 +73,11 @@ def sample_entropy(
         return -np.log(2 / ((N - m - 1) * (N - m)))
 
     # Check the matches for m+1
-    # Compute distances for (m+1)-dimensional and m+1-dimensional vectors
-    d_m1 = pdist(matches[:, : m + 1], metric=dist_type)
+    # Compute distances for (m+1)-dimensional vectors
+    d_m1 = pdist(matches[: N - m, : m + 1], metric=dist_type)
 
     # Count A and B
     # Number of matches for m-dimensional vectors
-    # Note: logical operations over NaN values are always 0
     B = np.sum(d_m <= r * sigma)
     # Number of matches for m+1-dimensional vectors
     A = np.sum(d_m1 <= r * sigma)
