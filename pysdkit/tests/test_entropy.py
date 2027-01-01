@@ -61,6 +61,25 @@ class SampleEntropyTest(unittest.TestCase):
         value = sample_entropy(_sine(), m=2, r=0.2)
         self.assertTrue(np.isfinite(value))
 
+    def test_matches_definition(self) -> None:
+        """Count the matching pairs of complete vectors one by one."""
+        y = np.random.RandomState(0).randn(100)
+        n, radius = len(y), 0.3 * np.std(y)
+
+        def count(length: int) -> int:
+            n_vec = n - length + 1
+            return sum(
+                np.max(np.abs(y[i : i + length] - y[j : j + length])) <= radius
+                for i in range(n_vec)
+                for j in range(i + 1, n_vec)
+            )
+
+        for m in (1, 2):
+            p_m = count(m) / ((n - m + 1) * (n - m) / 2)
+            p_m1 = count(m + 1) / ((n - m) * (n - m - 1) / 2)
+            value = sample_entropy(y, m=m, r=0.3)
+            self.assertAlmostEqual(value, -np.log(p_m1 / p_m))
+
     def test_short_signal(self) -> None:
         with self.assertRaises(ValueError):
             sample_entropy(np.array([1.0]), m=1, r=0.2)
